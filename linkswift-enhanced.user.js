@@ -58,6 +58,7 @@
 // @match             *://*.123952.com/*
 // @match             *://*.123912.com/*
 // @match             *://*.guangyapan.com/*
+// @match             https://github.com/dx-y/linkswift-enhanced*
 // @connect           localhost
 // @connect           127.0.0.1
 // @connect           baidu.com
@@ -128,6 +129,77 @@
 	if (typeof (unsafeWindow) === "undefined") window.unsafeWindow = window;
 	// 重复执行检测，适用于部分浏览器；出自 “Via 轻插件”，作者谷花泰
 	let key = encodeURIComponent("LinkSwift:主代码"); if (window[key]) return; window[key] = true;
+
+	// GitHub 仓库页：只处理从 Star 按钮跳转过来的自动 Star，不加载网盘逻辑
+	if (location.hostname === "github.com") {
+		try {
+			let init = GM_getValue("setting_init") || {};
+			if (init.starAutoPending) {
+				const markDone = () => {
+					let list = GM_getValue("setting_init") || {};
+					list.starAutoPending = false;
+					GM_setValue("setting_init", list);
+				};
+				const toast = (text) => {
+					let tip = document.createElement("div");
+					tip.textContent = text;
+					tip.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;padding:10px 16px;border-radius:8px;background:#24292f;color:#fff;font-size:14px;line-height:1.4;box-shadow:0 6px 20px #0006;";
+					document.body.appendChild(tip);
+					setTimeout(() => { try { tip.remove(); } catch (e) { } }, 3500);
+				};
+				let warned = false;
+				const tick = () => {
+					let html = document.documentElement.innerHTML || "";
+					let m = html.match(/"star"\s*:\s*\{\s*"viewerHasStarred"\s*:\s*(true|false)\s*,\s*"canStar"\s*:\s*(true|false)/);
+					if (m && m[1] === "true") {
+						markDone();
+						toast("已 Star，感谢支持");
+						return "done";
+					}
+					if (!m || m[2] !== "true") {
+						if (m && m[2] === "false" && !warned) {
+							warned = true;
+							toast("请登录 GitHub，登录后会自动完成 Star");
+						}
+						return m ? "logged_out" : "wait";
+					}
+					let btn = document.querySelector('#repo-stars-counter-star, form[action$="/star"] button, button[data-testid="star-button"], [data-testid="repo-star-button"] button, button[aria-label*="Star this repository" i]');
+					if (!btn) {
+						btn = Array.from(document.querySelectorAll("button")).find((b) => {
+							let text = (b.textContent || "").trim();
+							let label = (b.getAttribute("aria-label") || "") + " " + (b.id || "");
+							return /^(Star|Unstar)\b/.test(text) && /star/i.test(label);
+						});
+					}
+					if (!btn) return "wait";
+					if (/unstar/i.test((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || ""))) {
+						markDone();
+						toast("已 Star，感谢支持");
+						return "done";
+					}
+					markDone();
+					btn.click();
+					toast("已自动 Star，感谢支持");
+					return "done";
+				};
+				const boot = () => {
+					let n = 0;
+					let run = () => {
+						let state = tick();
+						if (state === "done" || state === "logged_out") clearInterval(timer);
+					};
+					let timer = setInterval(() => {
+						run();
+						if (++n > 40) clearInterval(timer);
+					}, 250);
+					run();
+				};
+				if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+				else boot();
+			}
+		} catch (e) { }
+		return;
+	}
 
 	// 全局参数
 	let mount = idontknow("LinkSwift");
@@ -266,7 +338,7 @@
 				history = history.slice(0, this.MAX_RECORDS);
 			}
 			this.saveHistory(history);
-			// 只有"确实下载成功"之后才考虑 Star 提示，且延后 3 秒，避开用户当前操作
+			// 下载成功后顺带触发 Star 提示（未点击时约 15 天后再提醒；安装/更新后不主动弹出）
 			try { setTimeout(() => { try { base.promptStar(); } catch (e) { } }, 3000); } catch (e) { }
 			return record;
 		},
@@ -3286,52 +3358,52 @@
 		},
 
 		/**
-		 * Star 引导：点击后不再提示；关闭后约 15 天再提醒一次
-		 * @param {Boolean} force - 手动从菜单打开时忽略 15 天间隔
-		 * @description 说明：浏览器/GitHub 均不提供"代替用户点 Star"的接口；自动 Star 属于操纵行为且需要用户 OAuth 授权，
-		 *              因此这里做的是"友好引导 + 一键跳转"，由用户自己决定是否 Star。
+		 * Star 引导：用户实际下载成功后提示；未点击时约 15 天后再提醒；点击后不再自动提示，仅菜单可手动打开
+		 * 安装/更新后不主动弹出，等用户点击下载并完成后再提示；点击大按钮会打开项目页，并在已登录 GitHub 时尝试自动完成 Star
+		 * @param {Boolean} force - 手动从菜单打开时忽略已完成标记和 15 天间隔
 		 */
 		promptStar(force = false) {
 			let init = base.getValue("setting_init") || {};
-			if (init.starPromptDone === true || init.starPromptVersion === "never") return;
+			if (!force && (init.starPromptDone === true || init.starPromptVersion === "never")) return;
 			const now = Date.now();
 			const last = Number(init.starPromptLastAt) || 0;
 			const interval = 15 * 24 * 60 * 60 * 1000;
 			if (!force && last && now - last < interval) return;
 			if (document.querySelector(".pl-star-tip")) return;
-			// 有弹窗正在显示 / 页面不可见时，绝不打扰
-			if (document.querySelector(".swal2-container")) return;
-			try { if (document.visibilityState === "hidden") return; } catch (e) { }
+			// 自动提示时：有弹窗正在显示 / 页面不可见，先不打扰；手动打开时不受其他弹窗限制
+			if (!force) {
+				if (document.querySelector(".swal2-container")) return;
+				try { if (document.visibilityState === "hidden") return; } catch (e) { }
+			}
 
 			init.starPromptLastAt = now;
 			base.setValue("setting_init", init);
 
 			let tip = document.createElement("div");
 			tip.className = "pl-star-tip";
-			tip.innerHTML = `<div class="pl-star-tip-text">觉得好用？给本项目点个 <b>★ Star</b> 支持一下</div>
-				<div class="pl-star-tip-actions">
-					<button type="button" class="pl-star-tip-go">去 Star</button>
-					<button type="button" class="pl-star-tip-never" title="关闭">×</button>
-				</div>`;
+			tip.innerHTML = `<div class="pl-star-tip-text">觉得好用？给本项目点个 <b>★ Star</b></div>
+				<div class="pl-star-tip-sub">您的 <b>Star</b> 是我们更新的动力。</div>
+				<button type="button" class="pl-star-tip-go">★ Star 支持项目</button>
+				<button type="button" class="pl-star-tip-never" title="关闭" aria-label="关闭">×</button>`;
 			document.body.appendChild(tip);
 
 			const close = (mode) => {
+				let list = base.getValue("setting_init") || {};
 				if (mode === "go") {
-					let list = base.getValue("setting_init") || {};
 					list.starPromptDone = true;
 					list.starPromptVersion = "never";
+					list.starAutoPending = true;
 					base.setValue("setting_init", list);
 					try { GM_openInTab("https://github.com/dx-y/linkswift-enhanced", { active: true }); } catch (e) { }
+				} else {
+					list.starPromptLastAt = Date.now();
+					base.setValue("setting_init", list);
 				}
 				try { tip.remove(); } catch (e) { }
 			};
 
 			tip.querySelector(".pl-star-tip-go").addEventListener("click", () => close("go"));
 			tip.querySelector(".pl-star-tip-never").addEventListener("click", () => close("close"));
-			// 20 秒后自动收起，不改变下次提醒时间
-			setTimeout(() => {
-				try { if (document.body.contains(tip)) tip.remove(); } catch (e) { }
-			}, 20000);
 		},
 
 		/**
@@ -5782,14 +5854,16 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 /* Webkit, Opera, IE9, Chrome*/
 ::selection, ::-webkit-selection, ::-moz-selection, ::-ms-selection{background-color:${temp.color}!important;background:${temp.color}!important;color:white!important}
 
-.pl-star-tip{position:fixed;right:18px;bottom:18px;z-index:2147483000;max-width:300px;padding:10px 12px;border-radius:10px;background:#fff;box-shadow:0 6px 24px #0003;font-size:13px;line-height:1.6;color:#333}
+.pl-star-tip{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:2147483000;width:280px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:16px 18px 18px;border-radius:14px;background:#fff;box-shadow:0 10px 30px #00000033;text-align:center;font-size:14px;line-height:1.6;color:#333;animation:plStarIn .2s ease-out}
+.pl-star-tip-text{font-size:16px;font-weight:600}
 .pl-star-tip-text b{color:#e6a23c}
-.pl-star-tip-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-.pl-star-tip-actions button{cursor:pointer;border:0;border-radius:6px;padding:4px 10px;font-size:12px;background:#f2f3f5;color:#333}
-.pl-star-tip-actions .pl-star-tip-go{background:#e6a23c;color:#fff}
-.pl-star-tip-actions .pl-star-tip-never{background:transparent;font-size:16px;line-height:1;padding:0 4px;color:#999}
-.pl-star-tip{animation:plStarIn .25s ease-out}
-@keyframes plStarIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`);
+.pl-star-tip-sub{margin-top:5px;color:#888;font-size:13px}
+.pl-star-tip-sub b{color:#e6a23c}
+.pl-star-tip-go{display:block;width:100%;margin-top:14px;padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#f6b73c,#e6a23c);color:#fff;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px #e6a23c55}
+.pl-star-tip-go:hover{filter:brightness(1.05)}
+.pl-star-tip-never{position:absolute;top:8px;right:10px;width:24px;height:24px;padding:0;border:0;background:transparent;color:#bbb;font-size:18px;line-height:24px;cursor:pointer}
+.pl-star-tip-never:hover{color:#666}
+@keyframes plStarIn{from{opacity:0;transform:translateY(-50%) scale(.96)}to{opacity:1;transform:translateY(-50%) scale(1)}}`);
 		},
 
 		/**
@@ -11100,9 +11174,10 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 			// 运行绿化程序
 			if ("greenerPage" in temp.main) temp.main.greenerPage();
 
-			// 脚本更新后提示消息
+			// 脚本安装/更新后只提示更新日志；Star 提示不在这里弹出，等用户实际点击下载后再触发
 			let storedVersion = base.getValue("setting_init").version;
-			if (!storedVersion || base.isNewerVersion(info.version, storedVersion)) {
+			let isFreshInstallOrUpdate = !storedVersion || base.isNewerVersion(info.version, storedVersion);
+			if (isFreshInstallOrUpdate) {
 				base.waitForKeyElements("body:not(.swal2-shown)", async () => {
 					try {
 						await base.showUpdate();
