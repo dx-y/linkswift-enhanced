@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name              IDMPush增强
 // @namespace         github.com/dx-y
-// @version           1.1.38
-// @author            dx-y
+// @version           1.1.39
+// @author            dx-y, Hmjz100, 油小猴
 // @icon              data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRHcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkY1OUQ7c3RvcC1vcGFjaXR5OjEiLz48c3RvcCBvZmZzZXQ9IjUwJSIgc3R5bGU9InN0b3AtY29sb3I6I0ZGRDcwMDtzdG9wLW9wYWNpdHk6MSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0ZCQzAyRDtzdG9wLW9wYWNpdHk6MSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYuNCwgLTIpIHNjYWxlKDAuOSkiPjxwYXRoIGQ9Ik0xMDMuNiAxMDcuNGMzLjUtMi4yIDguOS02LjEgMTMuOC0xMi41czcuMy0xMi41IDguNS0xNi41Yy41LTEuNyAyLjItNy41IDIuMi0xNC43IDAtMTAuMS0zLjMtMjUuMS0xNS40LTM2LjgtMTQuNS0xNC0zMi4xLTE0LjMtMzUuNy0xNC4zLTggMC0xNS43IDEuOS0yMi42IDUuMkM0NCAyMyAzNS43IDMxLjQgMzAuOCA0MS43Yy0xLjMgMi44LTQgNC43LTcuMSA1LTQgLjMtNy41IDQuNC04LjkgOS42LS41IDEuOS0xLjYgMy41LTMuMSA0LjdDNC40IDY2LjggMCA3NS43IDAgODVjMCA2LjggMi4zIDEzLjEgNi4xIDE4LjIgNS41IDcuNCAxNC4yIDEyLjIgMjQgMTIuMmg0Ny4xYzQuNCAwIDExLS41IDE4LjMtMy41IDMuMi0xLjQgNS45LTMgOC4xLTQuNXoiIGZpbGw9IiNBMDk5RjAiLz48cGF0aCBkPSJNMTE5LjggNjQuM2MuMS0xNy4xLTEwLjQtMjgtMTIuNS0zMC4xQzk1IDIyLjEgNzkuOSAyMS44IDc2LjkgMjEuOGMtMTcuNiAwLTMzLjMgMTAuNS0zOS45IDI2LjctLjYgMS4zLTEuOCAyLjMtMy40IDIuM2gtLjRjLTUuOCAwLTEwLjYgNC44LTEwLjYgMTAuN3YuNWMwIDEuNC0uOCAyLjYtMS45IDMuM0MxMy40IDY5IDguOCA3Ni44IDguOCA4NWMwIDEyLjIgOS45IDIyLjMgMjIuMiAyMi4zaDQ1LjJjMy42LS4xIDE3LjYtLjkgMjkuNi0xMiAyLjktMi44IDEzLjktMTMuNyAxNC0zMXoiIGZpbGw9IiM1NzRBQjgiLz48cGF0aCBkPSJNMTEwLjggNTcuNGwuMiAzLjNjMCAxLjMtMS4xIDIuNC0yLjMgMi40LTEuMyAwLTIuMy0xLjEtMi4zLTIuNGwtLjEtMi44di0uM2MwLTEuMi45LTIuMiAyLjEtMi4zaC4zYy43IDAgMS4zLjMgMS43LjctLjIuMS4zLjUuNCAxLjR6bS0zLjMtMTAuM2MwIDEuMi0xIDIuMy0yLjIgMi4zaC0uMWMtLjggMC0xLjYtLjUtMi0xLjItNC42LTguMy0xMy4zLTEzLjUtMjIuOC0xMy41LTEuMiAwLTIuMy0xLTIuMy0yLjJ2LS4xYzAtMS4yIDEtMi4zIDIuMi0yLjNoLjFhMzAuMzcgMzAuMzcgMCAwIDEgMTUuOCA0LjRjNC42IDIuOCA4LjQgNi44IDExLjEgMTEuNS4xLjMuMi43LjIgMS4xek04OC4zIDczLjhMNzMuNSA5My4yYy0xLjUgMS45LTMuNSAzLjEtNS43IDMuNWgtLjJjLS40LjEtLjguMS0xLjIuMS0uNiAwLTEuMS0uMS0xLjYtLjItMi4yLS40LTQuMi0xLjctNS42LTMuNUw0NC4zIDczLjljLTItMi42LTIuNS01LjQtMS40LTcuNy4xLS4xLjEtLjIuMi0uMiAxLjItMiAzLjUtMy4yIDYuNC0zLjJoNi42di01LjdjMC02LjggNC43LTEyIDEwLjktMTIgNC44IDAgOC41IDIuNiAxMC4zIDcuMi41IDEuMy0uMiAyLjctMS41IDMuMnMtMi44LS4xLTMuMy0xLjRjLTEuMS0yLjctMi45LTQtNS41LTQtMy41IDAtNiAzLTYgN3Y4LjFjMCAuNS0uMiAxLS42IDEuNC0uNi43LTEuNyAxLjEtMi42IDEuMWgtOC40Yy0xLjMgMC0yIC40LTIuMS43LS4yLjQgMCAxLjMuOSAyLjRMNjMuMSA5MGMuOSAxLjIgMi4xIDEuOCAzLjMgMS44czIuMy0uNiAzLjEtMS43bDE0LjgtMTkuM2MuOS0xLjEgMS4xLTIgLjktMi40LS4yLS4zLS45LS43LTIuMS0uN2gtNy42Yy0uOSAwLTEuNy0uNS0yLjEtMS4yLS4zLS40LS40LS44LS40LTEuMyAwLTEuNCAxLjEtMi41IDIuNS0yLjVoNy42YzMuMSAwIDUuNSAxLjMgNi42IDMuNWwuMy43Yy43IDIuMS4xIDQuNi0xLjcgNi45eiIgZmlsbD0iI2ZmZiIvPjwvZz48Zz48cGF0aCBkPSJNMCAxMDAgUTY0IDExNSAxMjggMTAwIEwxMjggMTI4IEwwIDEyOCBaIiBmaWxsPSIjRDMyRjJGIi8+PHBhdGggZD0iTTAgMTAwIFE2NCAxMTUgMTI4IDEwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGRHcmFkaWVudCkiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjY0IiB5PSIxMjEiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9InVybCgjZ29sZEdyYWRpZW50KSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3R5bGU9InRleHQtc2hhZG93OiAwcHggMXB4IDJweCByZ2JhKDAsMCwwLDAuMyk7Ij7liIYg5LiNIOi1t+OAgOe6ryDpnaAg54ixPC90ZXh0PjwvZz48L3N2Zz4=
-// @description       基于 LinkSwift 修改（dx-y 维护版） | 支持 百度网盘 / 阿里云盘 / 中国移动云盘 / 天翼云盘 / 迅雷云盘 / 夸克网盘 / UC网盘 / 123云盘 八大网盘 | 改界面・添功能・修Bug | 相对原版增加了一些我认为有用的功能
-// @copyright         © 2026 dx-y
+// @description       基于 LinkSwift 修改（dx-y 维护版） | 支持 百度网盘 / 阿里云盘 / 中国移动云盘 / 天翼云盘 / 迅雷云盘 / 光鸭云盘 / 夸克网盘 / UC网盘 八大网盘（123云盘已弃用，入口暂留） | 改界面・添功能・修Bug | 相对原版增加了一些我认为有用的功能
+// @copyright         © 2022 hmjz100 · 2026 dx-y
 // @license           AGPL-3.0-or-later
 // @source            https://github.com/dx-y/linkswift-enhanced/
 // @website           https://github.com/dx-y/linkswift-enhanced/
@@ -113,12 +113,11 @@
 /**
  * @name LinkSwift
  * @template （改）网盘直链下载助手
- * @author dx-y
- * @author dx-y
+ * @author dx-y、Hmjz100、油小猴
  * @namespace github.com/dx-y
- * @description 一个基于 JavaScript 的网盘文件下载地址获取工具，支持 百度网盘/阿里云盘/中国移动云盘/天翼云盘/迅雷云盘/光鸭云盘/夸克网盘/UC网盘/123云盘 九大网盘
+ * @description 一个基于 JavaScript 的网盘文件下载地址获取工具，支持 百度网盘/阿里云盘/中国移动云盘/天翼云盘/迅雷云盘/光鸭云盘/夸克网盘/UC网盘 八大网盘（123云盘已弃用，入口暂留）
  * @description 本仓库：https://github.com/dx-y/linkswift-enhanced ｜ 基于 LinkSwift（hmjz100）与「网盘直链下载助手」（油小猴）二次开发
- * @version 1.1.38
+ * @version 1.1.39
  * @license AGPL-3.0-or-later
  * @see {@link https://github.com/dx-y/linkswift-enhanced/ Github 仓库}
  */
@@ -200,20 +199,20 @@
 	 * 包含 success / error / warning / info / question 等类型。
 	 */
 	let message = {
-		success: function (text) {
-			toast.fire({ title: text, icon: "success" });
+		success: function (text, options) {
+			toast.fire({ title: text, icon: "success", ...(options || {}) });
 		},
-		error: function (text) {
-			toast.fire({ title: text, icon: "error" });
+		error: function (text, options) {
+			toast.fire({ title: text, icon: "error", ...(options || {}) });
 		},
-		warning: function (text) {
-			toast.fire({ title: text, icon: "warning" });
+		warning: function (text, options) {
+			toast.fire({ title: text, icon: "warning", ...(options || {}) });
 		},
-		info: function (text) {
-			toast.fire({ title: text, icon: "info" });
+		info: function (text, options) {
+			toast.fire({ title: text, icon: "info", ...(options || {}) });
 		},
-		question: function (text) {
-			toast.fire({ title: text, icon: "question" });
+		question: function (text, options) {
+			toast.fire({ title: text, icon: "question", ...(options || {}) });
 		}
 	};
 
@@ -420,9 +419,16 @@
 					// （旧实现：每敲一个字符触发 showHistory → 再注册 4 个 → handler 指数膨胀 → 页面卡死）
 					$doc.off(".historyPanel");
 					let historyTimer = null;
-					const rerender = (keyword, method) => {
+					// 局部重绘：只替换「统计」与「列表」两块，弹窗本身不重建，输入框焦点和中文输入法不会被打断
+					const rerender = (keyword, method, delay = 260) => {
 						clearTimeout(historyTimer);
-						historyTimer = setTimeout(() => this.showHistory(keyword, method), 260);
+						historyTimer = setTimeout(() => {
+							let list = keyword ? this.searchHistory(keyword) : this.getHistory();
+							if (method && method !== "all") list = list.filter(r => r.downloadMethod === method);
+							const $tmp = $("<div>").html(this.generateHistoryHTML(list, keyword, method));
+							$(".pl-history-stats").replaceWith($tmp.find(".pl-history-stats"));
+							$(".pl-history-list").replaceWith($tmp.find(".pl-history-list"));
+						}, delay);
 					};
 
 					$doc.on("input.historyPanel", ".listener-history-search", (e) => {
@@ -434,22 +440,22 @@
 					$doc.on("change.historyPanel", ".listener-history-method-filter", (e) => {
 						const method = $(e.target).val();
 						const keyword = $(".listener-history-search").val();
-						this.showHistory(keyword, method);
+						rerender(keyword, method, 0);
 					});
 
 					$doc.on("click.historyPanel", ".listener-history-delete", (e) => {
 						const id = $(e.currentTarget).data("id");
 						const keyword = $(".listener-history-search").val();
 						const method = $(".listener-history-method-filter").val();
-						this.deleteRecord(id);
-						this.showHistory(keyword, method);
+							this.deleteRecord(id);
+						rerender(keyword, method, 0);
 						message.success("已删除该记录");
 					});
 
 					$doc.on("click.historyPanel", ".listener-history-refresh", (e) => {
 						const keyword = $(".listener-history-search").val();
-						const method = $(".listener-history-method-filter").val();
-						this.showHistory(keyword, method);
+					const method = $(".listener-history-method-filter").val();
+						rerender(keyword, method, 0);
 						message.info("已刷新");
 					});
 				},
@@ -474,10 +480,6 @@
 			});
 		},
 
-		testAddRecord() {
-			this.addRecord("测试文件.txt", 1024 * 1024, "IDM", "D:\\Downloads");
-			message.success("测试记录已添加！请查看下载历史。");
-		}
 	};
 
 	/**
@@ -751,13 +753,10 @@
 				base.checkUpdate(false);
 			});
 			GM_registerMenuCommand("⭐ 支持项目", () => {
-				base.promptStar();
+				base.promptStar(true);
 			});
 			GM_registerMenuCommand("📋 下载历史", () => {
 				downloadHistory.showHistory();
-			});
-			GM_registerMenuCommand("🧪 测试历史", () => {
-				downloadHistory.testAddRecord();
 			});
 		},
 
@@ -1114,8 +1113,8 @@
 		/* ================= IDM 投递通道（v2） =================
 		 * 本次改造的四个目标：
 		 * 1) 桥接不是唯一通路：接收端不可用时自动降级为「复制 IDM 命令行」，按钮永远有事可做，不再"点了没反应"；
-		 * 2) 默认不把 Cookie 转发给本地接收端：接收端最终只能调用 idman.exe，浏览器 Cookie 用不上，
-		 *    却会让任何抢占 16888 端口的本地进程拿到网盘会话；确需转发时在设置面板显式开启；
+		 * 2) Cookie 转发可在设置里关闭：部分网盘直链在服务端校验 Cookie（如夸克/123），默认开启以兼容；
+		 *    接收端只监听 127.0.0.1 并校验 X-LS-Client，不放心可在「接收端设置」里关掉；
 		 * 3) 每个请求带自定义头 X-LS-Client：陌生网页发起的 fetch 会因自定义头触发 CORS 预检而被拦，
 		 *    避免任意网站驱动本地接收端；
 		 * 4) 每个请求都有独立超时并主动 abort，不依赖调用方兜底、也不占用串行锁等 8 秒。
@@ -1128,8 +1127,8 @@
 			CLIENT: "linkswift-userscript/2",
 			PING_TIMEOUT: 800,
 			PUSH_TIMEOUT: 8000,
-			LAUNCH_BUDGET_MS: 5000,      // 拉起后等待就绪的总预算：67MB .NET 冷启动常见 2~5 秒
-			LAUNCH_POLL_INTERVAL: 250,   // 轮询间隔
+			LAUNCH_BUDGET_MS: 15000,     // 首次协议拉起要等用户在 Edge 确认框点「打开」+ .NET 冷启动，给足 15 秒
+			LAUNCH_POLL_INTERVAL: 250,   // 轮询间隔：确认后通常 1~3 秒内即可自动继续发送
 			LAUNCH_COOLDOWN_MS: 15000    // 拉起失败后的冷却窗口：窗口内直接降级，窗口后仍会重试
 		},
 
@@ -1223,7 +1222,8 @@
 					version: String(data.version || "").replace(/[^\w.\-]/g, ""),
 					app: String(data.app || "").replace(/[^\w.\-]/g, ""),
 					idm: data.idm !== false,
-					tokenRequired: data.tokenRequired === true
+					tokenRequired: data.tokenRequired === true,
+					idmVersion: String(data.idmVersion || "").replace(/[^\w.\-]/g, "")
 				};
 			} catch (e) {
 				return { ok: false, reason: e?.message === "timeout" ? "timeout" : "unreachable" };
@@ -1248,6 +1248,12 @@
 			}
 
 			this.ensureBridge.lastLaunchAt = Date.now();
+			if (!this.ensureBridge.hintShown) {
+				this.ensureBridge.hintShown = true;
+				try {
+					message.info("正在启动本地接收端…<br/>首次使用时，请在浏览器弹出的确认框里点<b>「打开」</b>，确认后会自动继续发送（最多等待约 15 秒）。", { timer: 8000 });
+				} catch (e) { }
+			}
 			this.launchBridge();
 
 			const deadline = Date.now() + this.LOCAL_BRIDGE.LAUNCH_BUDGET_MS;
@@ -1257,7 +1263,7 @@
 				if (ping.ok || ping.reason === "token-mismatch") return ping;
 			}
 			base.console.warn("[IDM] 接收端在 " + this.LOCAL_BRIDGE.LAUNCH_BUDGET_MS + "ms 内未就绪，本次降级（" + Math.round(this.LOCAL_BRIDGE.LAUNCH_COOLDOWN_MS / 1000) + " 秒内不再重试）");
-			return ping;
+			return { ok: false, reason: "launch-timeout", underlying: (ping && ping.reason) || "unreachable" };
 				},
 
 		/**
@@ -1276,7 +1282,12 @@
 				if (res.status === 401 || res.status === 403) return { ok: false, error: "token-mismatch" };
 				const data = this.parseBridgeJson(res.text);
 				if (!data) return { ok: false, error: res.status >= 400 ? "http-" + res.status : "bad-response" };
-				if (data.ok === true) return { ok: true, error: "" };
+				if (data.ok === true) {
+					if (data.degraded) {
+						try { message.warning("已发送，但接收端未携带请求头（Cookie/Referer）：需要登录态校验的网盘可能无法开始下载。", { timer: 5000 }); } catch (e) { }
+					}
+					return { ok: true, error: "" };
+				}
 				return { ok: false, error: String(data.error || (res.status >= 400 ? "http-" + res.status : "unknown")) };
 			} catch (e) {
 				return { ok: false, error: e?.message === "timeout" ? "timeout" : "network" };
@@ -1297,9 +1308,17 @@
 		fallbackToClipboard(link, filename, reason) {
 			const cmd = this.idmCommandLine(link, filename);
 			try {
-				base.setClipboard(cmd);
-				base.console.warn("[IDM] 接收端不可用(" + reason + ")，已复制 IDM 命令到剪贴板");
-				try { message.warning("本地接收端不可用，已复制 IDM 命令到剪贴板：按 Win+R 粘贴回车即可导入。"); } catch (e) { }
+				if (this._idmBatch) {
+					// 批量推送：先攒起来，结束后统一写入剪贴板并只提示一次
+					this._idmBatch.cmds.push(cmd);
+				} else {
+					base.setClipboard(cmd);
+					base.console.warn("[IDM] 接收端不可用(" + reason + ")，已复制 IDM 命令到剪贴板");
+					const retryTip = reason === "launch-timeout"
+						? "等待接收端启动超时。如果刚才浏览器弹出了确认框，请点「打开」后再点一次推送按钮（授权一次后不再弹窗）。"
+						: "本地接收端未就绪，已复制 IDM 命令到剪贴板：按 Win+R 粘贴回车即可导入；若刚点过浏览器确认框，请再点一次推送按钮重试。";
+					try { message.warning(retryTip, { timer: 8000 }); } catch (e) { }
+				}
 				return "fallback";
 			} catch (e) {
 				base.console.error("[IDM] 复制命令失败", e);
@@ -1313,7 +1332,7 @@
 			const err = (res && res.error) || "unknown";
 			switch (err) {
 				case "idm-unavailable":
-					try { message.warning("接收端在线，但 IDM 未运行（或未注册），请启动 IDM 后重试。"); } catch (e) { }
+					try { message.warning("接收端在线，但没找到 IDMan.exe —— 请确认 IDM 已安装，或在「接收端设置」里指定 IDM 路径。"); } catch (e) { }
 					return "fail";
 				case "token-mismatch":
 					try { message.error("接收端拒绝了本次请求（令牌不匹配），请从「IDM 接收端」面板重新启动它。"); } catch (e) { }
@@ -1332,7 +1351,7 @@
 					try {
 						message.warning(
 							"IDM 拒绝了这条链接。<br/>常见原因：该站点被加入了 IDM 的<b>「不从此站点下载」</b>名单。<br/>处理：IDM → 选项 → 站点服务器里的排除列表移除后重试。",
-							{ html: true, duration: 9000 }
+							{ html: true, timer: 9000 }
 						);
 					} catch (e) { }
 					return "fail";
@@ -1350,13 +1369,14 @@
 		idmStatusHTML(st) {
 			if (st && st.ok) {
 				const extra = st.idm === false ? `<div style="color:#c47f00;margin-top:.3em">⚠️ 接收端在线，但未检测到 IDM</div>` : "";
-				return `<div style="color:#1a7f37">✅ 接收端已就绪${st.version ? "（v" + st.version + "）" : ""}</div>${extra}`;
+				return `<div style="color:#1a7f37">✅ 接收端已就绪${st.version ? "（v" + st.version + "）" : ""}${st.idmVersion ? " · IDM " + st.idmVersion : ""}</div>${extra}`;
 			}
 			const why = {
 				unreachable: "未运行",
 				timeout: "无响应",
 				"bad-response": "响应异常",
 				"token-mismatch": "令牌不匹配",
+				"launch-timeout": "启动超时（请确认浏览器里的「打开」提示）",
 				"known-down": "未运行",
 				cooldown: "未运行（刚尝试过拉起）"
 			};
@@ -1368,7 +1388,7 @@
 		 * @param {String} link - 下载链接
 		 * @param {String} filename - 文件名
 		 * @param {Number|String} [filesize] - 文件大小（仅作参考信息）
-		 * @param {Object} [headers] - 站点相关请求头（Cookie 默认不透传）
+		 * @param {Object} [headers] - 站点相关请求头（Cookie 默认按设置透传）
 		 * @returns {Promise<"success"|"fallback"|"fail">} success=已交给接收端；fallback=已复制命令待手工导入；fail=失败
 		 */
 		async sendLinkToIDM(link, filename, filesize, headers = {}) {
@@ -1381,7 +1401,9 @@
 			if (isNaN(filesize) || filesize < 0) filesize = 0;
 
 			if (!this.sendLinkToIDM.lock) this.sendLinkToIDM.lock = Promise.resolve();
-			return this.sendLinkToIDM.lock = this.sendLinkToIDM.lock.then(async () => {
+			// 把每次推送的 Promise 按链接登记下来：批量推送据此等待真正完成后统计，而不是点完就报成功
+			if (!this.sendLinkToIDM.pending) this.sendLinkToIDM.pending = new Map();
+			const pendingPromise = this.sendLinkToIDM.lock = this.sendLinkToIDM.lock.then(async () => {
 				try {
 					const ready = await this.ensureBridge();
 					if (!ready.ok) {
@@ -1417,6 +1439,11 @@
 				try { message.error("IDM 推送发生异常，请稍后重试。"); } catch (e) { }
 				return "fail";
 			});
+			try {
+				if (this.sendLinkToIDM.pending) this.sendLinkToIDM.pending.set(String(link), pendingPromise);
+				pendingPromise.then(() => { if (this.sendLinkToIDM.pending && this.sendLinkToIDM.pending.get(String(link)) === pendingPromise) this.sendLinkToIDM.pending.delete(String(link)); });
+			} catch (e) { }
+			return pendingPromise;
 		},
 		// #endregion LOCAL_BRIDGE_V2
 
@@ -1536,7 +1563,7 @@
 				case "suffix":
 					return name + pattern + ext;
 				case "replace":
-					return filename.replace(new RegExp(pattern, "g"), replacement || "");
+					return filename.split(pattern).join(replacement || "");
 				case "regex":
 					try {
 						let regex = new RegExp(pattern, "g");
@@ -3174,47 +3201,36 @@
 		},
 
 		/**
-		 * 额度不足时询问是否改用 123 客户端
+		 * 123 直链额度不足时提示已弃用，并保留官方网页下载兜底
+		 * 说明：123 的网页端和桌面客户端在「自用下载流量」用完后都会要求付费，脚本无法绕过。
 		 * @param {Object} quota - traffic/check 的 data（originalRemainTraffic / originalFileSize 等）
 		 * @param {Array} list - 待下载文件
-		 * @returns {Promise<Boolean>} true = 已交给客户端，调用方应中断原流程
+		 * @returns {Promise<"official"|"cancel">}
 		 */
-		async confirm123ClientDownload(quota, list) {
+		async confirm123QuotaFallback(quota, list) {
 			const remain = Number(quota && quota.originalRemainTraffic) || 0;
 			const need = Number(quota && quota.originalFileSize) || 0;
 			const fmt = (n) => (typeof base.sizeFormat === "function" ? base.sizeFormat(n) : Math.round(n / 1048576) + " MB");
-			const html = `<div style="text-align:start;line-height:1.9">
-				<div>本月直链流量：剩余约 <b>${fmt(remain)}</b>，本次文件共约 <b>${fmt(need)}</b>。</div>
-				<div style="margin-top:6px">直链下载受 123 本月直链流量额度限制（网页端下载同样受限）。</div>
-				<div style="margin-top:6px">是否改用 <b>123 客户端</b>下载？<br/><span style="font-size:12px;opacity:.75">客户端下载不占网页直链流量；确认后将静默拉起客户端，并复制文件名方便搜索。</span></div>
+			const html = `<div style="text-align:start;line-height:1.8">
+				<div><b>123 云盘已弃用：</b>官方自用下载流量用完后，网页端和桌面客户端都会要求开通套餐或按次付费，脚本无法绕过，因此不再提供 123 专用下载入口（入口暂时保留）。</div>
+				<div style="margin-top:6px">本月直链下载流量：剩余约 <b>${fmt(remain)}</b>，本次文件共约 <b>${fmt(need)}</b>。</div>
+				<div style="margin-top:6px;font-size:12px;opacity:.8">建议改用其他网盘；如仍要尝试，可点「仍用官方网页下载」，后续由 123 官方页面处理（可能需要付费）。</div>
 			</div>`;
 			const res = await Swal.fire({
 				...temp.swalDefault,
-				title: "直链额度不足",
+				title: "123 云盘已弃用",
 				html,
 				icon: "warning",
 				showCancelButton: true,
-				confirmButtonText: "用 123 客户端下载",
-				cancelButtonText: "仍然尝试直链",
+				confirmButtonText: "仍用官方网页下载",
+				cancelButtonText: "取消",
 				confirmButtonColor: temp.color
 			});
-			if (!res.isConfirmed) return false;
-
-			let launched = this.launch123Client();
-			let names = (list || []).map((it) => it.FileName || it.fileName || "").filter(Boolean);
-			if (names.length) {
-				try { base.setClipboard(names.join("\n")); } catch (e) { }
+			if (res.isConfirmed) {
+				await $123pan.officialDownload(list);
+				return "official";
 			}
-			if (!launched) {
-				try { message.error("无法发起 pan123:// 协议，请手动打开 123 客户端。"); } catch (e) { }
-				return true;
-			}
-			try {
-				message.success(`已拉起 123 客户端${names.length ? "，并复制了 " + names.length + " 个文件名（可直接在客户端搜索）" : ""}。`);
-			} catch (e) { }
-			// 顺带打开状态面板，让用户看到客户端里的进度/速度
-			setTimeout(() => { try { base.show123ClientPanel(); } catch (e) { } }, 1500);
-			return true;
+			return "cancel";
 		},
 
 		/**
@@ -3225,6 +3241,7 @@
 		 */
 		async checkUpdate(silent) {
 			const sources = [
+				"https://fastly.jsdelivr.net/gh/dx-y/linkswift-enhanced@main/linkswift-enhanced.meta.js",
 				"https://gcore.jsdelivr.net/gh/dx-y/linkswift-enhanced@main/linkswift-enhanced.meta.js",
 				"https://raw.githubusercontent.com/dx-y/linkswift-enhanced/main/linkswift-enhanced.meta.js"
 			];
@@ -3255,7 +3272,7 @@
 				...temp.swalDefault,
 				title: "发现新版本",
 				html: `<div style="line-height:2"><div>当前：<b>v${info.version}</b> → 最新：<b>v${remote}</b></div>
-					<div style="font-size:12px;opacity:.75">来源：${usedSource.includes("gcore") ? "gcore.jsdelivr.net" : "raw.githubusercontent.com"}</div>
+					<div style="font-size:12px;opacity:.75">来源：${(usedSource.match(/^https?:\/\/([^/]+)/) || [, ""])[1]}</div>
 					<div style="margin-top:8px">更新后即可获得最新网盘适配与修复。</div></div>`,
 				icon: "info",
 				showCancelButton: true,
@@ -3269,51 +3286,52 @@
 		},
 
 		/**
-		 * Star 引导：每个版本提示一次
+		 * Star 引导：点击后不再提示；关闭后约 15 天再提醒一次
+		 * @param {Boolean} force - 手动从菜单打开时忽略 15 天间隔
 		 * @description 说明：浏览器/GitHub 均不提供"代替用户点 Star"的接口；自动 Star 属于操纵行为且需要用户 OAuth 授权，
-		 *              因此这里做的是"一次性友好引导 + 一键跳转"，由用户自己决定是否 Star。
+		 *              因此这里做的是"友好引导 + 一键跳转"，由用户自己决定是否 Star。
 		 */
-		promptStar() {
-			// 说明：浏览器/GitHub 都不提供"代替用户点 Star"的接口，脚本只做友好引导。
-			// 为避免和正常操作抢位置，这里不用模态弹窗，而是右下角一条可关闭的小提示；
-			// 只在"确实成功下载过"之后出现，且每个版本最多一次。
+		promptStar(force = false) {
 			let init = base.getValue("setting_init") || {};
-			if (init.starPromptVersion === "never") return;
-			if (init.starPromptVersion === info.version) return;
+			if (init.starPromptDone === true || init.starPromptVersion === "never") return;
+			const now = Date.now();
+			const last = Number(init.starPromptLastAt) || 0;
+			const interval = 15 * 24 * 60 * 60 * 1000;
+			if (!force && last && now - last < interval) return;
 			if (document.querySelector(".pl-star-tip")) return;
 			// 有弹窗正在显示 / 页面不可见时，绝不打扰
 			if (document.querySelector(".swal2-container")) return;
 			try { if (document.visibilityState === "hidden") return; } catch (e) { }
+
+			init.starPromptLastAt = now;
+			base.setValue("setting_init", init);
 
 			let tip = document.createElement("div");
 			tip.className = "pl-star-tip";
 			tip.innerHTML = `<div class="pl-star-tip-text">觉得好用？给本项目点个 <b>★ Star</b> 支持一下</div>
 				<div class="pl-star-tip-actions">
 					<button type="button" class="pl-star-tip-go">去 Star</button>
-					<button type="button" class="pl-star-tip-later">以后再说</button>
-					<button type="button" class="pl-star-tip-never" title="不再提示">×</button>
+					<button type="button" class="pl-star-tip-never" title="关闭">×</button>
 				</div>`;
 			document.body.appendChild(tip);
 
 			const close = (mode) => {
-				let list = base.getValue("setting_init") || {};
-				if (mode === "never") list.starPromptVersion = "never";
-				else if (mode === "go") {
-					list.starPromptVersion = info.version;
+				if (mode === "go") {
+					let list = base.getValue("setting_init") || {};
+					list.starPromptDone = true;
+					list.starPromptVersion = "never";
+					base.setValue("setting_init", list);
 					try { GM_openInTab("https://github.com/dx-y/linkswift-enhanced", { active: true }); } catch (e) { }
-				} else {
-					// 以后再说：记到当前版本，同一版本不再打扰
-					list.starPromptVersion = info.version;
 				}
-				base.setValue("setting_init", list);
 				try { tip.remove(); } catch (e) { }
 			};
 
 			tip.querySelector(".pl-star-tip-go").addEventListener("click", () => close("go"));
-			tip.querySelector(".pl-star-tip-later").addEventListener("click", () => close("later"));
-			tip.querySelector(".pl-star-tip-never").addEventListener("click", () => close("never"));
-			// 20 秒后自动收起（不记录，下次下载仍可能再提示一次）
-			setTimeout(() => { try { tip.remove(); } catch (e) { } }, 20000);
+			tip.querySelector(".pl-star-tip-never").addEventListener("click", () => close("close"));
+			// 20 秒后自动收起，不改变下次提醒时间
+			setTimeout(() => {
+				try { if (document.body.contains(tip)) tip.remove(); } catch (e) { }
+			}, 20000);
 		},
 
 		/**
@@ -3428,13 +3446,13 @@
 			if (!state.available) {
 				const why = {
 					"bridge-down": "本地桥接未运行",
-					"bridge-old": "本地桥接版本过旧（需更新 receiver/bridge-server.js）",
+					"bridge-old": "接收端版本过旧，请重新下载安装 IDMPush.exe",
 					"bad-response": "本地桥接响应异常",
 					"db-missing": "未找到客户端下载库（客户端是否安装/运行过？）",
 					"db-error": "读取客户端下载库失败"
 				}[state.reason] || "客户端任务不可用";
 				return `<div style="color:#c62828">❌ ${why}</div>
-					<div style="font-size:12px;opacity:.75;margin-top:6px">说明：123 客户端没有对外接口，速度只能由本地桥接读取它的下载数据库得到。<br/>启动方式：<code>node receiver/bridge-server.js</code></div>`;
+					<div style="font-size:12px;opacity:.75;margin-top:6px">说明：123 客户端没有对外接口，速度只能由本地桥接读取它的下载数据库得到。<br/>启动方式：在「IDM 接收端设置」里重新安装/启动 IDMPush.exe</div>`;
 			}
 			if (!state.tasks.length) {
 				return `<div style="opacity:.75">客户端当前没有下载任务。<br/><span style="font-size:12px">在客户端里添加任务后，这里会实时显示速度与进度。</span></div>`;
@@ -3467,7 +3485,7 @@
 					<button type="button" class="pl-button-mini swal2-confirm swal2-styled listener-123client-refresh"><span>刷新</span></button>
 				</div>
 				<div style="font-size:12px;line-height:1.7;opacity:.8">
-					<div>· 客户端下载<b>不计网页直链流量</b>，大文件建议走客户端。</div>
+					<div>· 客户端下载<b>不占网页直链流量</b>，但官方规则仍会按文件大小的 <b>50%</b> 扣自用下载流量；余额不足时同样可能受限。</div>
 					<div>· 速度由本地桥接读取客户端下载库得到（客户端本身没有对外接口）。</div>
 				</div>
 			</div>`;
@@ -3492,9 +3510,18 @@
 					});
 					$box.find(".listener-123client-refresh").on("click", refresh);
 					refresh();
-					timer = setInterval(refresh, 1200);
+					let busy = false;
+					const tick = async () => {
+						if (busy) return;
+						busy = true;
+						try { await refresh(); } catch (e) { }
+						busy = false;
+						if (timer === null) return;
+						timer = setTimeout(tick, 1500);
+					};
+					timer = setTimeout(tick, 1500);
 				},
-				willClose: () => { if (timer) clearInterval(timer); }
+				willClose: () => { if (timer) clearTimeout(timer); timer = null; }
 			});
 		},
 
@@ -3892,6 +3919,14 @@
 				</div>
 				<div class="block">(ﾉ◕ヮ◕)ﾉ 遇到 Bug 要记得去 <a class="pl-a" href="https://github.com/dx-y/linkswift-enhanced/issues" target="_blank">Github 议题</a> 向我报告哦~</div>
 				<div class="block">(o゜▽゜)o☆ 觉得好用？来一同完善本项目吧~ 欢迎提交<a class="pl-a" href="https://github.com/dx-y/linkswift-enhanced/pulls" target="_blank">拉取请求</a>为本项目做贡献~</div>
+				<div class="block">
+					<name>V1.1.39</name>
+					<div>
+					<div>1、弃用 123 云盘。</div>
+					<div>2、优化光鸭云盘按钮漂移问题。</div>
+					<div>3、优化 IDM 推送问题。</div>
+					</div>
+				</div>
 				<div class="block">
 					<name>V1.1.38</name>
 					<div>
@@ -4708,7 +4743,7 @@
 							<div class="pl-item-name listener-tip"><div class="name">${escHtml(filename)}</div><div class="size">${base.sizeFormat(size)}</div></div>
 							<button class="pl-item-link pl-btn-primary pl-btn-default listener-api-download enhance listener-tip" data-title="通过脚本跨域请求下载文件，已支持多线程、智能多分片，显示预估剩余时间、下载速度；<br/>具体线程取决于浏览器的限制，所以非<b>必要情况（例如系统环境无法安装程序）</b>下，不建议使用此功能!"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-downward"/></svg>增强下载 (Beta)</button>
 							<button class="pl-item-link pl-btn-primary pl-btn-info listener-api-download normal listener-tip" data-link="${escHtml(dlink)}" data-filename="${escHtml(filename)}" data-title="通过浏览器访问链接下载文件，适用于支持 iframe 的浏览器<br/>点击后需等待浏览器弹出提示才可点击下个下载，否则只会下载后者"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-downward"/></svg>直接下载</button>
-							<button class="pl-btn-primary pl-btn-default listener-idm-download listener-tip" data-filename="${escHtml(filename)}" data-filesize="${size}" data-link="${escHtml(dlink)}" data-title="通过 IDM 扩展的捕获协议，将链接推送至 IDM，理论上仅适用于版本较新的 IDM。"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-cloud-arrow-up"/></svg><span>推送至 IDM (Beta)</span></button>
+							<button class="pl-btn-primary pl-btn-default listener-idm-download listener-tip" data-filename="${escHtml(filename)}" data-filesize="${size}" data-link="${escHtml(dlink)}" data-title="把链接交给本地接收端（IDMPush），由它推给 IDM，可携带 Cookie/Referer；接收端不可用时自动复制 IDM 命令。"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-cloud-arrow-up"/></svg><span>推送至 IDM (Beta)</span></button>
 							<button class="pl-item-copy pl-btn-primary pl-btn-success listener-copy listener-tip" data-copy='${escHtml(filename)}' data-title="点击复制文件名"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-copy"/></svg>复制名称</button>
 							<button class="pl-item-copy pl-btn-primary pl-btn-warning listener-copy copy listener-tip" data-copy='${escHtml(dlink)}' data-title="点击复制下载链接"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-copy"/></svg>复制链接</button>
 							<div class="pl-item-downing" style="display:none">
@@ -4818,7 +4853,7 @@
 			if (temp.mode === "api" && list.length >= 2) {
 				content.find(".pl-extra").append(`<div style="display:flex;flex-wrap:wrap;gap:10px;">
 					<button class="pl-btn-primary api listener-download-all enhance listener-tip" data-title="通过脚本跨域请求下载文件，已支持多线程、智能多分片，显示预估剩余时间、下载速度；<br/>具体线程取决于浏览器的限制，所以非<b>必要情况（例如系统环境无法安装程序）</b>下，不建议使用此功能!"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-downward"/></svg>全部增强下载 (Beta)</button>
-					<button class="pl-btn-primary pl-btn-default idm listener-send-rpc listener-tip" data-type="idm" data-title="通过 IDM 扩展的捕获协议，将链接推送至 IDM，理论上仅适用于版本较新的 IDM。<br/>使用前请确保您的 IDM 的 “设置” > “文件类型” > “接管下载文件扩展名” 里有上述文件的扩展名，若无请添加。"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-cloud-arrow-up"/></svg>全部推送至 IDM (Beta)</button>
+					<button class="pl-btn-primary pl-btn-default idm listener-send-rpc listener-tip" data-type="idm" data-title="把选中的文件逐个交给本地接收端（IDMPush）推给 IDM，可携带 Cookie/Referer；接收端不可用时自动汇总复制 IDM 命令。"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-cloud-arrow-up"/></svg>全部推送至 IDM (Beta)</button>
 					<button class="pl-btn-primary pl-btn-warning idm listener-open-idm-setting listener-tip" data-title="IDM 接收端状态与设置" data-back-to-downloads="true"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-gear"/></svg>接收端设置</button>
 					<button class="pl-btn-primary pl-btn-warning api listener-copy listener-tip" data-copy='${escHtml(allLink)}' data-title="点击复制全部下载链接"><svg class="pl-icon"><use xlink:href="#pl-icon-fa-copy"/></svg>复制全部链接</button>
 				</div>`);
@@ -5021,28 +5056,60 @@
 				let originalHtml = target.html();
 				let type = target.data("type");
 				let filteredCount = 0;
-				let totalCount = 0;
+				let buttons = [];
 				$(`.listener-${type}-download`).each((index, element) => {
 					let button = $(element);
 					if (button.attr("data-processing") !== "true") {
 						let filename = button.data("filename");
-						let filesize = parseInt(button.data("filesize")) || 0;
 						if (type === "aria2" && !base.filterFile(filename)) {
 							return;
 						}
 						filteredCount++;
-						button.click();
+						buttons.push(button);
 					}
-					totalCount++;
 				});
-				if (filteredCount === 0) {
-					target.text("没有符合条件的文件").animate({ opacity: "0.5" }, "slow");
-				} else {
-					target.text(`发送完成，共推送 ${filteredCount} 个文件`).animate({ opacity: "0.5" }, "slow");
+				const finish = async (text, wait = 2500) => {
+					target.text(text).animate({ opacity: "0.5" }, "slow");
+					await base.sleep(wait);
+					target.css("opacity", "");
+					target.html(originalHtml);
+				};
+				if (filteredCount === 0) return finish("没有符合条件的文件", 2000);
+				if (type === "idm") {
+					// 逐个触发各网盘按钮自己的推送处理器，并拿它们真正的 Promise 等结果
+					base._idmBatch = { cmds: [] };
+					let waits = [];
+					buttons.forEach((button) => {
+						button.click();
+						let pending = base.sendLinkToIDM.pending && base.sendLinkToIDM.pending.get(String(button.data("link")));
+						if (pending) waits.push(pending);
+					});
+					if (waits.length === 0) { base._idmBatch = null; return finish("未能触发推送，请刷新页面后重试", 2000); }
+					let state = { done: 0, success: 0, fallback: 0, fail: 0 };
+					const track = (r) => {
+						state.done++;
+						if (r === "success") state.success++;
+						else if (r === "fallback") state.fallback++;
+						else state.fail++;
+						target.text(`正在推送 ${state.done} / ${waits.length} …`);
+					};
+					await Promise.all(waits.map((p) => p.then(track, () => track("fail"))));
+					let batch = base._idmBatch;
+					base._idmBatch = null;
+					if (batch && batch.cmds.length > 0) {
+						try {
+							base.setClipboard(batch.cmds.join("\r\n"));
+							message.warning(`接收端未就绪：已复制 ${batch.cmds.length} 条 IDM 命令（每行一条，可保存为 .bat 批量导入）。若浏览器刚弹出「打开」确认，请点「打开」后再点一次「全部推送至 IDM」。`, { timer: 8000 });
+						} catch (err) { }
+					} else if (state.fail > 0) {
+						message.error(`有 ${state.fail} 个文件推送失败`);
+					} else if (state.success > 0) {
+						message.success(`已全部发送至 IDM：共 ${state.success} 个文件`);
+					}
+					return finish(`完成：成功 ${state.success} · 命令 ${state.fallback} · 失败 ${state.fail}`, 3000);
 				}
-				await base.sleep(2000);
-				target.css("opacity", "");
-				target.html(originalHtml);
+				buttons.forEach((button) => button.click());
+				return finish(`已触发 ${filteredCount} 个任务，正在后台处理…`, 2000);
 			});
 			$doc.on("click", ".listener-copy", async function (e) {
 				e.preventDefault();
@@ -5188,7 +5255,7 @@
 			});
 			$doc.on("click", ".pl-button-mode", async function (e) {
 				temp.mode = e.currentTarget.dataset.mode;
-				console.log(e, temp, base.isType(temp.main?.getLink));
+				base.console.log(e, temp, base.isType(temp.main?.getLink));
 				if (!temp.mode) return;
 				if (!base.isType(temp.main?.getLink).includes("function")) return;
 				// IDM 批量推送：复用 api 模式取链，逐个推送至 IDM
@@ -5244,7 +5311,7 @@
 								if (fail) parts.push(`失败 ${fail} 个`);
 								const summary = `推送完成：${parts.join("，")}`;
 								if (fallback) {
-									message.warning(summary + "。已复制的命令按 Win+R 粘贴回车即可导入 IDM。");
+									message.warning(summary + "。已复制命令可按 Win+R 粘贴导入；若浏览器刚弹出「打开」确认，请点「打开」后再点一次「推送 IDM」重试。", { timer: 8000 });
 								} else if (fail) {
 									message.warning(summary + `。失败项：${failures.slice(0, 3).join("、")}${failures.length > 3 ? " 等" : ""}`);
 								} else {
@@ -5284,13 +5351,13 @@
 							Swal.showLoading();
 							try {
 								await temp.main.getLink();
-								console.log("temp.links:", temp.links);
-								console.log("temp.links[0]:", temp.links[0]);
-								console.log("temp.links[1]:", temp.links[1]);
+								base.console.log("temp.links:", temp.links);
+								base.console.log("temp.links[0]:", temp.links[0]);
+								base.console.log("temp.links[1]:", temp.links[1]);
 								let files = temp.links[0].filter(v => !temp.links[1].isFolder || !temp.links[1].isFolder(v));
-								console.log("filtered files:", files);
+								base.console.log("filtered files:", files);
 								let links = files.map(v => temp.links[1].getFileLink(v)).filter(link => link && link.includes("http"));
-								console.log("found links:", links);
+								base.console.log("found links:", links);
 								if (links.length === 0) {
 									Swal.close();
 									message.warning("没有可转存的文件，请检查是否正确选择了文件");
@@ -5411,6 +5478,7 @@
 					message.warning("请输入重命名规则");
 					return;
 				}
+				if (mode === "regex") { try { new RegExp(pattern, "g"); } catch (e) { message.warning("正则表达式无效，请检查写法"); return; } }
 				let previewList = [];
 				temp.links[0].forEach(v => {
 					if (temp.links[1].isFolder && temp.links[1].isFolder(v)) return;
@@ -5426,9 +5494,9 @@
 				}
 				let previewHtml = previewList.map(item => 
 					`<div style="padding:4px 0;border-bottom:1px dashed #ddd;">
-						<span style="color:#666;text-decoration:line-through;">${item.original}</span>
+						<span style="color:#666;text-decoration:line-through;">${base.escText(item.original)}</span>
 						<span style="margin:0 10px;">→</span>
-						<span style="color:#52c41a;font-weight:bold;">${item.new}</span>
+						<span style="color:#52c41a;font-weight:bold;">${base.escText(item.new)}</span>
 					</div>`
 				).join("");
 				$(".pl-rename-preview-list").html(previewHtml);
@@ -5442,6 +5510,7 @@
 					message.warning("请输入重命名规则");
 					return;
 				}
+				if (mode === "regex") { try { new RegExp(pattern, "g"); } catch (e) { message.warning("正则表达式无效，请检查写法"); return; } }
 				let changedCount = 0;
 				temp.links[0].forEach(v => {
 					if (temp.links[1].isFolder && temp.links[1].isFolder(v)) return;
@@ -9779,6 +9848,11 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 						status.down_enhance_downing.find(".pl-progress .text").css("white-space", "break-spaces");
 					})
 			}));
+			$doc.on("click", ".listener-123-official", base.guard(async function (e) {
+				e.preventDefault();
+				e.stopPropagation();
+				$123pan.officialDownload();
+			}));
 			$doc.on("click", ".listener-idm-download", base.guard(async function (e) {
 				let target = $(e.currentTarget);
 				if (target.attr("data-processing") === "true") return;
@@ -10037,6 +10111,131 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 			}
 			return token;
 		},
+		/**
+		 * 触发 123 官方行尾「下载」按钮：走官方网页下载流程（自用下载流量；
+		 * 每日 02:00–09:00 取回本人首次上传文件免费），浏览器下载可由 IDM 扩展接管。
+		 * @param {Array} selectedList - 可选，默认读取页面当前勾选列表
+		 * @returns {Boolean} 是否成功触发
+		 */
+		async officialDownload(selectedList) {
+			if (temp.page !== "home") {
+				message.info("分享页请直接点页面自带的下载按钮哦~");
+				return false;
+			}
+			let list = (Array.isArray(selectedList) && selectedList.length) ? selectedList : [];
+			// 勾选文件后，123 顶部工具栏会出现原生操作按钮（.file-operator-group-button）：
+			// 有的界面直接显示「下载」，有的收在「更多」下拉里。优先点真实的原生按钮（必要时先展开「更多」），
+			// 由 123 自身完成选中态校验、弹额度窗或拉起官方下载，比自己模拟行尾图标事件可靠得多。
+			try {
+				const isVisible = (el) => {
+					if (!el || el.getClientRects().length === 0) return false;
+					if (typeof el.checkVisibility === "function") return el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+					let cs = getComputedStyle(el);
+					return cs.display !== "none" && cs.visibility !== "hidden";
+				};
+				// 从额度确认弹窗直接进入时，SweetAlert 关闭动画期间 .swal2-container 仍可能盖住页面，
+				// 导致 elementFromPoint 命中遮罩而不是「下载」菜单项；先等遮罩真正消失再操作。
+				for (let i = 0; i < 20; i++) {
+					let blocked = Array.from(document.querySelectorAll(".swal2-container")).some(isVisible);
+					if (!blocked) break;
+					await new Promise(r => setTimeout(r, 80));
+				}
+				const findNative = (prefix) => Array.from(document.querySelectorAll(".file-operator-group-button"))
+					.find(el => (el.textContent || "").trim().startsWith(prefix) && isVisible(el));
+				// 当「下载」收在「更多」下拉菜单里时，真正的菜单项不是 .file-operator-group-button，
+				// 而是展开后挂在页面上的普通元素；按可见文字「下载」定位（排除「下载助手/下载历史」等）。
+				const findVisibleDownloadItem = () => {
+					let cands = Array.from(document.querySelectorAll("li,[role='menuitem'],button,a,div,span")).filter(function (el) {
+						let txt = (el.textContent || "").trim();
+						if (!(txt === "下载" || /^下载\s*[ⓘi]?$/.test(txt))) return false;
+						let rect = el.getBoundingClientRect();
+						if (rect.width < 20 || rect.width > 180 || rect.height < 16 || rect.height > 70) return false;
+						return isVisible(el);
+					});
+					cands.sort(function (a, b) {
+						let ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+						return (ra.width * ra.height) - (rb.width * rb.height);
+					});
+					return cands[0] || null;
+				};
+				let nativeBtn = findNative("下载") || findVisibleDownloadItem();
+				if (!nativeBtn) {
+					let moreBtn = findNative("更多");
+					if (moreBtn) {
+						moreBtn.click();
+						// 下拉菜单有展开动画/异步渲染，轮询等待「下载」真正可见（最多约 1.2 秒）。
+						for (let i = 0; i < 15 && !nativeBtn; i++) {
+							await new Promise(r => setTimeout(r, 80));
+							nativeBtn = findNative("下载") || findVisibleDownloadItem();
+						}
+					}
+				}
+				if (nativeBtn) {
+					try { $(".pl-button").removeClass("pl-menu-open"); } catch (e) { }
+					let rect = nativeBtn.getBoundingClientRect();
+					let hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) || nativeBtn;
+					if (hit.closest && hit.closest(".swal2-container")) hit = nativeBtn;
+					hit.click();
+					base.console.log("[123pan] 已点击原生工具栏下载按钮");
+					try { message.info("123 云盘已弃用：以下为官方网页下载流程，自用流量不足时官方页面可能要求付费，建议改用其他网盘。", { timer: 7000 }); } catch (e) { }
+					return true;
+				}
+			} catch (e) { base.console.warn("[123pan] 原生下载按钮点击失败，尝试行尾按钮", e); }
+			// 原生工具栏路径不可用时才走旧的行尾图标兜底；此时读取勾选列表用于定位表格行。
+			if (!list.length) list = this.getSelectedList();
+			if (!list.length) {
+				message.error("提示：<br/>请先在列表中勾选要下载的文件哦~");
+				return false;
+			}
+			let names = list.map(it => it.FileName || it.fileName || it.file_name || it.name || "").filter(Boolean);
+			if (!names.length) {
+				message.error("未识别到所选文件名，请刷新页面后重试~");
+				return false;
+			}
+			// 匹配包含所选文件名的表格行（虚拟列表可能只渲染视口内行，因此逐行文本匹配）。
+			let $row = $('[class*="table-module__row"]').filter(function () {
+				let text = $(this).text();
+				return names.some(name => text.indexOf(name) !== -1);
+			}).first();
+			if (!$row.length) {
+				message.error("未找到所选文件行，请直接点文件行尾的下载图标~");
+				return false;
+			}
+			// 123 新版行尾操作栏（.hspace-item）顺序：0 占位、1 收藏、2 分享、3 下载、4 更多。
+			// 若站点改版导致项数变化，则用文案/图标兜底定位，避免误点收藏或分享。
+			let $items = $row.find(".hspace-item");
+			let $item = $items.length >= 4 ? $items.eq(3) : $();
+			if ($item.length && $item.attr("data-pl-123-dl-checked") !== "1") {
+				let tryItems = $items.filter(function (i) { return i > 0 && i < $items.length - 1; });
+				let matched = tryItems.filter(function () {
+					let t = ($(this).attr("title") || $(this).attr("aria-label") || $(this).find("[title],[aria-label]").attr("title") || "").trim();
+					return /下载|download/i.test(t);
+				}).first();
+				if (matched.length) $item = matched;
+				$item.attr("data-pl-123-dl-checked", "1");
+			}
+			if (!$item || !$item.length) {
+				message.error("未找到官方下载按钮，请直接点文件行尾的下载图标~");
+				return false;
+			}
+			let el = $item.find("svg use").get(0) || $item.find("svg").get(0) || $item.find(".icon-list-wrap-trigger").get(0) || $item.get(0);
+			if (!el) {
+				message.error("未找到官方下载按钮，请直接点文件行尾的下载图标~");
+				return false;
+			}
+			try {
+				// 必须从最内层图标节点派发完整鼠标事件：123 的行内操作挂在 svg 内层节点上，
+				// 只调用外层 div.click() 不会冒泡到子节点的处理函数。
+				const fire = (type) => el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
+				["pointerover", "mouseover", "pointerdown", "mousedown", "pointerup", "mouseup", "click"].forEach(fire);
+			} catch (e) {
+				try { $(el).trigger("click"); } catch (e2) { }
+			}
+			try { $(".pl-button").removeClass("pl-menu-open"); } catch (e) { }
+			base.console.log("[123pan] 已触发官方网页下载", names[0]);
+			try { message.info("123 云盘已弃用：以下为官方网页下载流程，自用流量不足时官方页面可能要求付费，建议改用其他网盘。", { timer: 7000 }); } catch (e) { }
+			return true;
+		},
 		async getLink() {
 			let selectList = this.getSelectedList();
 			if (selectList.length === 0) return message.error("提示：<br/>请勾选要下载的文件哦~");
@@ -10048,7 +10247,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 				let processed = 0;
 				selectList = selectList.filter(item => item.Type === 0);
 				// 先查一次额度：123 网页端下载前也会查同一接口。
-				// 超出额度时弹确认框，确认后静默拉起客户端（客户端下载不占网页直链流量）。
+				// 超出额度时提示 123 云盘已弃用，仅保留官方网页下载兜底。
 				try {
 					let qToken = token;
 					let qRand = `?${Math.floor(1000 + Math.random() * 9000)}=${Math.floor(Date.now() / 1000)}-${Math.floor(100000 + Math.random() * 900000)}-${Math.floor(Math.random() * 1e10)}`;
@@ -10062,8 +10261,8 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 					let qc = await base.post("https://api.123278.com/b/api/file/download/traffic/check" + qRand, { "Fids": selectList.map(it => it.FileId) }, qHeaders).catch(() => null);
 					let qd = qc && qc.data;
 					if (qd && qd.isTrafficExceeded) {
-						let useClient = await base.confirm123ClientDownload(qd, selectList);
-						if (useClient) return;
+						let choice = await base.confirm123QuotaFallback(qd, selectList);
+						if (choice === "official" || choice === "cancel") return;
 					}
 				} catch (e) { base.console.warn("[123] 额度预检失败，继续按原流程", e); }
 				for (let i = 0; i < selectList.length; i += batchSize) {
@@ -10220,7 +10419,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 				} catch (e) { }
 				return {
 					index,
-					downloadUrl: `获取下载地址失败：本月直链流量不足。${trafficInfo}123 网页端此时同样受限，可等额度刷新、购买流量包，或改用 123 客户端下载（客户端下载通常不占网页直链流量）~`
+					downloadUrl: `获取下载地址失败：本月直链下载流量不足。${trafficInfo}123 的直链下载流量与自用下载流量独立：可点「官方下载」走官方网页下载（每日 02:00–09:00 取回本人首次上传文件免费，其余时段消耗自用下载流量，可由 IDM 接管）；也可到 123 App 看广告领流量或购买流量包~`
 				};
 			} else {
 				return {
@@ -10251,13 +10450,17 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 			base.waitForKeyElements(config.$123pan.mount.home, (element) => {
 				temp.page = temp.main.detectPage();
 				if ($(".pl-button").length > 0 || !temp.page || temp.page !== "home") return;
-				let $button = $(`<button type="button" class="ant-btn ${base.getAntCss()} ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-dropdown-trigger mfy-button upload-button pl-button color-button" style="user-select: text !important;">
-					<svg class="icon home-operator-icon-upload" aria-hidden="true"><use xlink:href="#pl-icon-fa-downward"></use></svg>
+				let $button = $(`<button type="button" class="ant-btn ${base.getAntCss()} ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-dropdown-trigger mfy-button pl-button color-button" style="user-select: text !important;width:auto !important;min-width:0 !important;flex:0 0 auto !important;padding:0 12px !important;white-space:nowrap !important;height:36px !important;line-height:34px !important;display:inline-flex !important;align-items:center !important;gap:4px !important;font-size:13px !important;">
+					<svg class="icon home-operator-icon-upload" aria-hidden="true" style="width:16px !important;height:16px !important;flex:0 0 16px !important;margin-right:0 !important;color:#fff !important;fill:currentColor !important;"><use xlink:href="#pl-icon-fa-downward"></use></svg>
 					<span>下载助手</span>
 					<ul class="pl-dropdown-menu" style="top:23px">
-					${base.menuItems([{"mode":"api","icon":"pl-icon-fa-downward","text":"API 下载"},{"mode":"curl","icon":"pl-icon-fa-plug","text":"cURL 下载"},{"mode":"aria2","icon":"pl-icon-fa-cloud-arrow-down","text":"Aria2 下载"},{"mode":"bitcomet","icon":"pl-icon-fa-cloud-arrow-down","text":"彗星下载"},{"mode":"abdm","icon":"pl-icon-fa-cloud-arrow-down","text":"ABDM 下载"},{"mode":"hydra","icon":"pl-icon-fa-cloud-arrow-down","text":"Hydra 下载"},{"mode":"idm","icon":"pl-icon-fa-cloud-arrow-up","text":"推送 IDM"},{"cls":"pl-button-mode listener-open-setting","icon":"pl-icon-fa-gear","text":"助手设置"},{"cls":"pl-button-mode listener-open-beautify","icon":"pl-icon-fa-palette","text":"助手美化"},{"cls":"pl-button-mode listener-open-updatelog","icon":"pl-icon-fa-newspaper","text":"更新日志"},{"cls":"pl-button-mode listener-open-history","icon":"pl-icon-fa-history","text":"下载历史"},{"cls":"pl-button-mode listener-open-123client","icon":"pl-icon-fa-cloud-arrow-up","text":"123 客户端"},{"mode":"transfer","icon":"pl-icon-fa-arrows-rotate","text":"转存到网盘"}])}
+					${base.menuItems([{"mode":"api","icon":"pl-icon-fa-downward","text":"API 下载"},{"mode":"curl","icon":"pl-icon-fa-plug","text":"cURL 下载"},{"mode":"aria2","icon":"pl-icon-fa-cloud-arrow-down","text":"Aria2 下载"},{"mode":"bitcomet","icon":"pl-icon-fa-cloud-arrow-down","text":"彗星下载"},{"mode":"abdm","icon":"pl-icon-fa-cloud-arrow-down","text":"ABDM 下载"},{"mode":"hydra","icon":"pl-icon-fa-cloud-arrow-down","text":"Hydra 下载"},{"mode":"idm","icon":"pl-icon-fa-cloud-arrow-up","text":"推送 IDM"},{"cls":"pl-button-mode listener-open-setting","icon":"pl-icon-fa-gear","text":"助手设置"},{"cls":"pl-button-mode listener-open-beautify","icon":"pl-icon-fa-palette","text":"助手美化"},{"cls":"pl-button-mode listener-open-updatelog","icon":"pl-icon-fa-newspaper","text":"更新日志"},{"cls":"pl-button-mode listener-open-history","icon":"pl-icon-fa-history","text":"下载历史"},{"cls":"pl-button-mode listener-123-official","icon":"pl-icon-fa-downward","text":"官方下载"},{"cls":"pl-button-mode listener-open-123client","icon":"pl-icon-fa-cloud-arrow-up","text":"123 客户端"},{"mode":"transfer","icon":"pl-icon-fa-arrows-rotate","text":"转存到网盘"}])}
 					</ul>
 				</button>`);
+				// 保持插在原生按钮组内最左侧，Vue 更新选中态时不会把按钮当成额外顶层节点错位；
+				// 同时把按钮组设为不伸缩，避免新增按钮挤压原生「离线下载」导致文字被裁切。
+				let rawGroup = element.get(0);
+				if (rawGroup) rawGroup.style.setProperty("flex", "0 0 auto", "important");
 				element.prepend($button);
 			})
 			base.waitForKeyElements(config.$123pan.mount.share, (element) => {
@@ -10268,7 +10471,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 				let $button = $(`<div class="register pl-button color-button">
 					<svg class="icon" aria-hidden="true" style="color:rgb(255, 255, 255);margin-right:5px;"><use xlink:href="#pl-icon-fa-downward"></use></svg>下载助手
 					<ul class="pl-dropdown-menu" style="top:37px">
-					${base.menuItems([{"mode":"api","icon":"pl-icon-fa-downward","text":"API 下载"},{"mode":"curl","icon":"pl-icon-fa-plug","text":"cURL 下载"},{"mode":"aria2","icon":"pl-icon-fa-cloud-arrow-down","text":"Aria2 下载"},{"mode":"bitcomet","icon":"pl-icon-fa-cloud-arrow-down","text":"彗星下载"},{"mode":"abdm","icon":"pl-icon-fa-cloud-arrow-down","text":"ABDM 下载"},{"mode":"hydra","icon":"pl-icon-fa-cloud-arrow-down","text":"Hydra 下载"},{"mode":"idm","icon":"pl-icon-fa-cloud-arrow-up","text":"推送 IDM"},{"cls":"pl-button-mode listener-open-setting","icon":"pl-icon-fa-gear","text":"助手设置"},{"cls":"pl-button-mode listener-open-beautify","icon":"pl-icon-fa-palette","text":"助手美化"},{"cls":"pl-button-mode listener-open-updatelog","icon":"pl-icon-fa-newspaper","text":"更新日志"},{"cls":"pl-button-mode listener-open-history","icon":"pl-icon-fa-history","text":"下载历史"},{"cls":"pl-button-mode listener-open-123client","icon":"pl-icon-fa-cloud-arrow-up","text":"123 客户端"},{"mode":"transfer","icon":"pl-icon-fa-arrows-rotate","text":"转存到网盘"}])}
+					${base.menuItems([{"mode":"api","icon":"pl-icon-fa-downward","text":"API 下载"},{"mode":"curl","icon":"pl-icon-fa-plug","text":"cURL 下载"},{"mode":"aria2","icon":"pl-icon-fa-cloud-arrow-down","text":"Aria2 下载"},{"mode":"bitcomet","icon":"pl-icon-fa-cloud-arrow-down","text":"彗星下载"},{"mode":"abdm","icon":"pl-icon-fa-cloud-arrow-down","text":"ABDM 下载"},{"mode":"hydra","icon":"pl-icon-fa-cloud-arrow-down","text":"Hydra 下载"},{"mode":"idm","icon":"pl-icon-fa-cloud-arrow-up","text":"推送 IDM"},{"cls":"pl-button-mode listener-open-setting","icon":"pl-icon-fa-gear","text":"助手设置"},{"cls":"pl-button-mode listener-open-beautify","icon":"pl-icon-fa-palette","text":"助手美化"},{"cls":"pl-button-mode listener-open-updatelog","icon":"pl-icon-fa-newspaper","text":"更新日志"},{"cls":"pl-button-mode listener-open-history","icon":"pl-icon-fa-history","text":"下载历史"},{"cls":"pl-button-mode listener-123-official","icon":"pl-icon-fa-downward","text":"官方下载"},{"cls":"pl-button-mode listener-open-123client","icon":"pl-icon-fa-cloud-arrow-up","text":"123 客户端"},{"mode":"transfer","icon":"pl-icon-fa-arrows-rotate","text":"转存到网盘"}])}
 					</ul>
 				</div>`);
 				$button.css({ "width": "100px" });
@@ -10283,7 +10486,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 					<svg class="icon" aria-hidden="true" style="color: rgb(255, 255, 255);"><use xlink:href="#pl-icon-fa-downward"></use></svg>
 					<span>下载助手</span>
 					<ul class="pl-dropdown-menu" style="top:20px">
-					${base.menuItems([{"mode":"api","icon":"pl-icon-fa-downward","text":"API 下载"},{"mode":"curl","icon":"pl-icon-fa-plug","text":"cURL 下载"},{"mode":"aria2","icon":"pl-icon-fa-cloud-arrow-down","text":"Aria2 下载"},{"mode":"bitcomet","icon":"pl-icon-fa-cloud-arrow-down","text":"彗星下载"},{"mode":"abdm","icon":"pl-icon-fa-cloud-arrow-down","text":"ABDM 下载"},{"mode":"hydra","icon":"pl-icon-fa-cloud-arrow-down","text":"Hydra 下载"},{"mode":"idm","icon":"pl-icon-fa-cloud-arrow-up","text":"推送 IDM"},{"cls":"pl-button-mode listener-open-setting","icon":"pl-icon-fa-gear","text":"助手设置"},{"cls":"pl-button-mode listener-open-beautify","icon":"pl-icon-fa-palette","text":"助手美化"},{"cls":"pl-button-mode listener-open-updatelog","icon":"pl-icon-fa-newspaper","text":"更新日志"},{"cls":"pl-button-mode listener-open-history","icon":"pl-icon-fa-history","text":"下载历史"},{"cls":"pl-button-mode listener-open-123client","icon":"pl-icon-fa-cloud-arrow-up","text":"123 客户端"},{"mode":"transfer","icon":"pl-icon-fa-arrows-rotate","text":"转存到网盘"}])}
+					${base.menuItems([{"mode":"api","icon":"pl-icon-fa-downward","text":"API 下载"},{"mode":"curl","icon":"pl-icon-fa-plug","text":"cURL 下载"},{"mode":"aria2","icon":"pl-icon-fa-cloud-arrow-down","text":"Aria2 下载"},{"mode":"bitcomet","icon":"pl-icon-fa-cloud-arrow-down","text":"彗星下载"},{"mode":"abdm","icon":"pl-icon-fa-cloud-arrow-down","text":"ABDM 下载"},{"mode":"hydra","icon":"pl-icon-fa-cloud-arrow-down","text":"Hydra 下载"},{"mode":"idm","icon":"pl-icon-fa-cloud-arrow-up","text":"推送 IDM"},{"cls":"pl-button-mode listener-open-setting","icon":"pl-icon-fa-gear","text":"助手设置"},{"cls":"pl-button-mode listener-open-beautify","icon":"pl-icon-fa-palette","text":"助手美化"},{"cls":"pl-button-mode listener-open-updatelog","icon":"pl-icon-fa-newspaper","text":"更新日志"},{"cls":"pl-button-mode listener-open-history","icon":"pl-icon-fa-history","text":"下载历史"},{"cls":"pl-button-mode listener-123-official","icon":"pl-icon-fa-downward","text":"官方下载"},{"cls":"pl-button-mode listener-open-123client","icon":"pl-icon-fa-cloud-arrow-up","text":"123 客户端"},{"mode":"transfer","icon":"pl-icon-fa-arrows-rotate","text":"转存到网盘"}])}
 					</ul>
 				</button>`);
 				$(".single-file-sharing-container-content").css({ "width": "415px" });
@@ -10516,53 +10719,126 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 		},
 		svg: `<svg class="pl-icon" aria-hidden="true"><use xlink:href="#pl-icon-fa-download"></use></svg>`,
 		addButton() {
-			// 光鸭的类名是哈希化的、没有稳定容器选择器，按钮定位策略：
-			// ① 优先注入到页面自己的「上传」按钮旁边（复用页面按钮样式），不会被页面浮层挡住、点击可靠；
-			// ② 找不到工具栏时才退回悬浮按钮，并把 z-index 拉满、pointer-events 显式开启、离底部抬高。
-			const inject = (wanted) => {
-				temp.page = temp.main.detectPage();
-				if ($(".pl-button").length > 0 || !temp.page || temp.page !== wanted) return;
+			// 光鸭页面的类名是哈希化的，且工具栏是异步渲染的：如果在「上传」按钮出现前
+			// 就注入，会掉到 fixed 兜底位置；等原生按钮出来后旧逻辑看到 .pl-button 已存在
+			// 就不再移动，导致按钮一会儿在顶部、一会儿在右上角。这里改为：
+			// 1) 每次变更都重新查找锚点，已存在但位置不对就迁移；
+			// 2) 没找到锚点时先等 1.5s，仍没有才落到顶部右侧兜底；
+			// 3) 统一按钮外观（胶囊按钮 + 白色 16px 图标），不复制原生按钮 class。
+			let $heldBtn = null;
+			let fallbackTimer = null;
 
+			const stylePill = ($btn, anchorType) => {
+				$btn.removeClass("guangya-fixed").addClass("pl-button guangya-button");
+				$btn.css({
+					position: "relative", display: "inline-flex", "align-items": "center",
+					height: "34px", "line-height": "32px", padding: "0 14px", "border-radius": "17px",
+					background: temp.color || "#6c5ce7", color: "#fff", border: "none",
+					cursor: "pointer", flex: "0 0 auto", "white-space": "nowrap",
+					"font-size": "14px", "box-shadow": "none", "user-select": "none",
+					"margin-left": anchorType === "toolbar" ? "8px" : "0",
+					"margin-right": anchorType === "topbar" ? "8px" : "0",
+				});
+				$btn.find(".pl-icon").css({
+					width: "16px", height: "16px", flex: "0 0 16px", color: "#fff", fill: "currentColor",
+				});
+			};
+
+			const createButton = () => {
 				const $btn = $(`<button type="button" class="pl-button guangya-button">
 					<svg class="pl-icon" aria-hidden="true"><use xlink:href="#pl-icon-fa-downward"></use></svg><span style="margin-left:6px;">下载助手</span>
 					<ul class="pl-dropdown-menu" style="top:100%;left:0;right:auto;max-height:min(60vh,420px);overflow-y:auto;z-index:2147483647">
 					${base.menuItems([{"mode":"api","icon":"pl-icon-fa-downward","text":"API 下载"},{"mode":"curl","icon":"pl-icon-fa-plug","text":"cURL 下载"},{"mode":"aria2","icon":"pl-icon-fa-cloud-arrow-down","text":"Aria2 下载"},{"mode":"bitcomet","icon":"pl-icon-fa-cloud-arrow-down","text":"彗星下载"},{"mode":"abdm","icon":"pl-icon-fa-cloud-arrow-down","text":"ABDM 下载"},{"mode":"hydra","icon":"pl-icon-fa-cloud-arrow-down","text":"Hydra 下载"},{"mode":"idm","icon":"pl-icon-fa-cloud-arrow-up","text":"推送 IDM"},{"mode":"transfer","icon":"pl-icon-fa-arrows-rotate","text":"转存到网盘"},{"cls":"pl-button-mode listener-open-setting","icon":"pl-icon-fa-gear","text":"助手设置"},{"cls":"pl-button-mode listener-open-beautify","icon":"pl-icon-fa-palette","text":"助手美化"},{"cls":"pl-button-mode listener-open-updatelog","icon":"pl-icon-fa-newspaper","text":"更新日志"},{"cls":"pl-button-mode listener-open-history","icon":"pl-icon-fa-history","text":"下载历史"}])}
 					</ul>
 				</button>`);
-
-				let anchor = null;
-				document.querySelectorAll("button, a, [role=button]").forEach((el) => {
-					if (anchor) return;
-					const t = (el.textContent || "").replace(/\s+/g, "").trim();
-					if ((t === "上传" || t === "新建文件夹") && el.offsetParent !== null) anchor = el;
-				});
-
-				if (anchor) {
-					try { $btn.attr("class", String(anchor.className) + " pl-button guangya-button"); } catch (e) { }
-					$btn.css({ "margin-left": "8px", "position": "relative", "cursor": "pointer" });
-					$(anchor).after($btn);
-				} else {
-					$btn.css({
-						position: "fixed", right: "24px", bottom: "96px", "z-index": 2147483647,
-						height: "38px", padding: "0 14px", "border-radius": "19px",
-						background: temp.color, color: "#fff", border: "none", cursor: "pointer",
-						"box-shadow": "0 4px 14px rgba(0,0,0,.2)", "pointer-events": "auto",
-						display: "inline-flex", "align-items": "center"
-					});
-					$("body").append($btn);
-				}
-
-				// hover 之外再支持点击切换，避免部分布局下 hover 不触发
 				$btn.on("click", (e) => {
 					if ($(e.target).closest(".pl-dropdown-menu").length) return;
 					e.preventDefault();
 					e.stopPropagation();
 					$btn.toggleClass("pl-menu-open");
 				});
-				$btn.find(".pl-dropdown-menu").on("click", (e) => e.stopPropagation());
+				return $btn;
 			};
-			base.waitForKeyElements(config.$guangya.mount.home, () => inject("home"));
-			base.waitForKeyElements(config.$guangya.mount.list, () => inject("share"));
+
+			const findAnchor = () => {
+				let anchor = null, type = "";
+				document.querySelectorAll("button, a, [role=button]").forEach((el) => {
+					if (anchor) return;
+					if (el.closest && el.closest(".pl-button")) return;
+					const t = (el.textContent || "").replace(/\s+/g, "").trim();
+					if ((t === "上传" || t === "新建文件夹") && el.offsetParent !== null) {
+						anchor = el; type = "toolbar";
+					}
+				});
+				if (!anchor) {
+					for (let text of ["打开客户端", "下载客户端"]) {
+						if (anchor) break;
+						document.querySelectorAll("button, a, [role=button]").forEach((el) => {
+							if (anchor) return;
+							if (el.closest && el.closest(".pl-button")) return;
+							const t = (el.textContent || "").replace(/\s+/g, "").trim();
+							if (t === text && el.offsetParent !== null) { anchor = el; type = "topbar"; }
+						});
+					}
+				}
+				return { anchor, type };
+			};
+
+			const ensureButton = (wanted) => {
+				temp.page = temp.main.detectPage();
+				if (!temp.page || temp.page !== wanted) return;
+
+				// 清理重复按钮，只保留第一个挂载在页面上的实例
+				let $live = $(".guangya-button").filter(function () { return !!this.parentNode; });
+				if ($live.length > 1) $live.slice(1).remove();
+				let $btn = $live.first();
+				if (!$btn.length) {
+					if ($heldBtn && $heldBtn.length) $btn = $heldBtn;
+					else $heldBtn = $btn = createButton();
+				}
+
+				const { anchor, type } = findAnchor();
+				if (anchor) {
+					clearTimeout(fallbackTimer);
+					fallbackTimer = null;
+					stylePill($btn, type);
+					if (type === "topbar") {
+						$btn.find(".pl-dropdown-menu").css({ left: "auto", right: "0", top: "100%" });
+						if ($btn[0].nextElementSibling !== anchor) $(anchor).before($btn);
+					} else {
+						$btn.find(".pl-dropdown-menu").css({ left: "0", right: "auto", top: "100%" });
+						if ($btn[0].previousElementSibling !== anchor) $(anchor).after($btn);
+					}
+					return;
+				}
+
+				// 已有挂在工具栏/顶栏的按钮时先不落到悬浮兜底，等页面重渲染或锚点恢复。
+				if ($btn[0].parentNode && !$btn.hasClass("guangya-fixed")) return;
+				// 已处于 fixed 兜底且仍在页面中：保持现状，等锚点出现时上面的分支会迁回去。
+				if ($btn[0].parentNode && $btn.hasClass("guangya-fixed")) return;
+
+				// 页面确实没有可用锚点（或锚点一直没出现）：延迟 1.5s 后再放到右上角固定兜底。
+				if (fallbackTimer) return;
+				fallbackTimer = setTimeout(() => {
+					fallbackTimer = null;
+					temp.page = temp.main.detectPage();
+					if (temp.page !== wanted) return;
+					const again = findAnchor();
+					if (again.anchor) { ensureButton(wanted); return; }
+					stylePill($btn, "fixed");
+					$btn.addClass("guangya-fixed").css({
+						position: "fixed", right: "24px", top: "76px", "z-index": 2147483647,
+						height: "38px", padding: "0 14px", "border-radius": "19px",
+						background: temp.color || "#6c5ce7", color: "#fff", border: "none", cursor: "pointer",
+						"box-shadow": "0 4px 14px rgba(0,0,0,.2)", "pointer-events": "auto",
+						display: "inline-flex", "align-items": "center", margin: "0",
+					});
+					$btn.find(".pl-dropdown-menu").css({ left: "auto", right: "0", top: "100%" });
+					if (!$btn[0].parentNode) $("body").append($btn);
+				}, 1500);
+			};
+			base.waitForKeyElements(config.$guangya.mount.home, () => ensureButton("home"));
+			base.waitForKeyElements(config.$guangya.mount.list, () => ensureButton("share"));
 		},
 		addInitButton() {
 			const injectInit = (wanted) => {
@@ -10931,7 +11207,9 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 		}
 	};
 
-	base.console = Object.fromEntries(Object.entries(console).filter(([key, value]) => typeof value === "function").map(([key, value]) => [key, value.bind(console)]));
+	// 调试日志开关：排查问题时改成 true，才输出 console.log（warn/error 始终输出）
+	const DEBUG_LOG = false;
+	base.console = Object.fromEntries(Object.entries(console).filter(([key, value]) => typeof value === "function").map(([key, value]) => [key, (key === "log" && !DEBUG_LOG) ? () => { } : value.bind(console)]));
 	main.init();
 
 	// 转存协助功能
@@ -10941,14 +11219,14 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 			let transferLinks = GM_getValue("linkswift_transfer_links");
 			let transferTarget = GM_getValue("linkswift_transfer_target");
 			let transferTime = GM_getValue("linkswift_transfer_time");
-			console.log("转存任务检查:", { transferLinks, transferTarget, transferTime });
+			base.console.log("转存任务检查:", { transferLinks, transferTarget, transferTime });
 			// 如果没有转存任务，或者任务超过10分钟了，就不处理
 			if (!transferLinks || !transferTarget || !transferTime || (Date.now() - transferTime) > 10 * 60 * 1000) {
 				return;
 			}
 			// 验证链接数组
 			if (!Array.isArray(transferLinks) || transferLinks.length === 0) {
-				console.log("链接数组无效");
+				base.console.log("链接数组无效");
 				return;
 			}
 			// 检查当前页面是否是目标网盘
@@ -11215,10 +11493,10 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 			async function clickConfirmButton() {
 				let btn = findConfirmButton();
 				if (!btn) {
-					console.log("未找到确认按钮");
+					base.console.log("未找到确认按钮");
 					return false;
 				}
-				console.log("找到确认按钮:", btn);
+				base.console.log("找到确认按钮:", btn);
 				try {
 					// 先触发鼠标事件
 					let mouseEnter = new MouseEvent('mouseenter', { bubbles: true });
@@ -11248,7 +11526,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 					});
 					return true;
 				} catch (e) {
-					console.log('点击确认按钮失败:', e);
+					base.console.log('点击确认按钮失败:', e);
 					return false;
 				}
 			}
@@ -11280,7 +11558,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 						input.dispatchEvent(new Event('keyup', { bubbles: true }));
 						success = true;
 					} catch (e1) {
-						console.log('方法1失败:', e1);
+						base.console.log('方法1失败:', e1);
 						// 方法2：使用execCommand
 						try {
 							input.select();
@@ -11289,7 +11567,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 							input.dispatchEvent(new Event('change', { bubbles: true }));
 							success = true;
 						} catch (e2) {
-							console.log('方法2失败:', e2);
+							base.console.log('方法2失败:', e2);
 							// 方法3：降级方案
 							input.value = value;
 							input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -11299,7 +11577,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 						}
 					}
 				} catch (e) {
-					console.log('设置输入值失败:', e);
+					base.console.log('设置输入值失败:', e);
 					success = false;
 				}
 				return success;
@@ -11311,7 +11589,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 					return;
 				}
 				if (!links || !Array.isArray(links) || links.length === 0) {
-					console.log("链接数组为空或无效");
+					base.console.log("链接数组为空或无效");
 					return;
 				}
 				if (currentLinkIndex >= links.length) {
@@ -11323,7 +11601,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 				}
 				let link = links[currentLinkIndex];
 				if (!link || typeof link !== 'string' || !link.includes('http')) {
-					console.log(`无效的链接: ${link}`);
+					base.console.log(`无效的链接: ${link}`);
 					currentLinkIndex++;
 					return;
 				}
@@ -11350,7 +11628,7 @@ a.downloadSubtitle:disabled, button.downloadSubtitle:disabled{background-color:$
 							fillAttempts++;
 						}
 					} catch (e) {
-						console.log('填充链接失败:', e);
+						base.console.log('填充链接失败:', e);
 						fillAttempts++;
 					}
 				} else {

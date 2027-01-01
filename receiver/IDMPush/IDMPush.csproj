@@ -7,9 +7,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>IDMPush</AssemblyName>
     <RootNamespace>IDMPush</RootNamespace>
-    <Version>3.0.0</Version>
-    <FileVersion>3.0.0.0</FileVersion>
-    <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <Version>3.0.1</Version>
+    <FileVersion>3.0.1.0</FileVersion>
+    <AssemblyVersion>3.0.1.0</AssemblyVersion>
     <Company>dx-y</Company>
     <Product>LinkSwift IDM 接收端</Product>
     <Description>LinkSwift / IDMPush 增强脚本的本地接收端（推送 IDM）</Description>
@@ -20,6 +20,10 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <PublishTrimmed>true</PublishTrimmed>
     <TrimMode>partial</TrimMode>
+    <!-- 裁剪会默认关闭内置 COM 激活（Activator.CreateInstance 推 IDM 的 ICIDMLinkTransmitter 会抛
+         "Built-in COM has been disabled via a feature switch"），必须显式保留，否则每次都退化为不带
+         Cookie/Referer 的命令行推送 -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <DebugType>none</DebugType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <InvariantGlobalization>true</InvariantGlobalization>

@@ -10,7 +10,7 @@
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/v1/ping` | 返回 `ok/version/idm/idmPath` |
+| GET | `/v1/ping` | 返回 `ok/version/idm/idmPath/idmVersion` |
 | POST | `/v1/push` | `{v,url,filename,filesize,referer,ua,cookie,confirm}`，通过 IDM COM 接口推送 |
 | GET | `/v1/123pan/tasks` | 读 123 客户端 SQLite，返回任务进度与速度 |
 

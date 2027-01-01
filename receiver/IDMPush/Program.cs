@@ -6,7 +6,7 @@
 //   • 单文件、自带 .NET 运行时，不需要装 Node / .NET；裁剪后约 11 MB。
 //
 // 协议（与 userscript 的 LOCAL_BRIDGE 对齐，v2 通道）：
-//   GET  /v1/ping           → { ok, app, version, idm, idmPath, dryRun, tokenRequired }
+//   GET  /v1/ping           → { ok, app, version, idm, idmPath, dryRun, tokenRequired, idmVersion }
 //   POST /v1/push           → 请求体 { v, url, filename, filesize, referer, ua, cookie, confirm }
 //   GET  /v1/123pan/tasks   → { ok, available, reason, tasks:[{id,fileId,filename,bytesDone,bytesTotal,percent,status,statusText,speed,errMsg,updatedAt}] }
 //   必须带 X-LS-Client: linkswift-userscript/2；OPTIONS 预检一律拒绝（脚本用 GM_xmlhttpRequest，不需要 CORS）。
@@ -34,7 +34,7 @@ namespace IDMPush
 {
     internal static class Program
     {
-        public const string Version = "3.0.0";
+        public const string Version = "3.0.1";
         public const string ClientId = "linkswift-userscript/2";
         public const int DefaultPort = 16888;
         public const int MaxBody = 64 * 1024;
@@ -325,7 +325,7 @@ namespace IDMPush
                         WriteJson(stream, 200,
                             "{\"ok\":true,\"app\":\"linkswift-bridge\",\"version\":" + Js(Version) +
                             ",\"idm\":" + Js(idmOk) + ",\"idmPath\":" + Js(_idmPath) +
-                            ",\"dryRun\":false,\"tokenRequired\":false}");
+                            ",\"dryRun\":false,\"tokenRequired\":false,\"idmVersion\":" + Js(GetIdmVersion()) + "}");
                         return;
                     }
 
@@ -351,7 +351,7 @@ namespace IDMPush
                                 "{\"ok\":false,\"error\":" + Js(pushed.Error ?? "idm-unavailable") + ",\"detail\":" + Js(pushed.Detail ?? "") + "}");
                             return;
                         }
-                        WriteJson(stream, 200, "{\"ok\":true}");
+                        WriteJson(stream, 200, pushed.Degraded ? "{\"ok\":true,\"degraded\":true}" : "{\"ok\":true}");
                         return;
                     }
 
@@ -569,6 +569,7 @@ namespace IDMPush
         sealed class PushResult
         {
             public bool Ok;
+            public bool Degraded;   // 已推送，但走了不带请求头的命令行降级
             public string Error;
             public string Detail;
         }
@@ -586,6 +587,25 @@ namespace IDMPush
                 [MarshalAs(UnmanagedType.BStr)] string bstrLocalPath,
                 [MarshalAs(UnmanagedType.BStr)] string bstrLocalFileName,
                 int lFlags);
+        }
+
+        static string _idmVerCache = null;
+
+        /// <summary>读取 IDMan.exe 文件版本（如 6.43.21.8），读不到返回空串；只读一次</summary>
+        static string GetIdmVersion()
+        {
+            if (_idmVerCache != null) return _idmVerCache;
+            try
+            {
+                if (string.IsNullOrEmpty(_idmPath) || !File.Exists(_idmPath)) return _idmVerCache = "";
+                var vi = FileVersionInfo.GetVersionInfo(_idmPath);
+                var raw = vi.ProductVersion ?? vi.FileVersion ?? "";
+                // IDM 的版本资源是逗号分隔的，如 "6, 43, 21, 8"；统一成点分
+                var m = System.Text.RegularExpressions.Regex.Match(raw, @"\d+(?:[.,]\s*\d+)+");
+                _idmVerCache = m.Success ? System.Text.RegularExpressions.Regex.Replace(m.Value, @"[.,]\s*", ".") : "";
+            }
+            catch { _idmVerCache = ""; }
+            return _idmVerCache;
         }
 
         [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2072", Justification = "COM 激活在运行时才用到")]
@@ -622,7 +642,8 @@ namespace IDMPush
                     if (!string.IsNullOrEmpty(task.Filename)) { psi.ArgumentList.Add("/f"); psi.ArgumentList.Add(task.Filename); }
                     psi.ArgumentList.Add("/a");
                     Process.Start(psi);
-                    return new PushResult { Ok = true };
+                    // 命令行降级拿不到 Referer/Cookie：有请求头时标记 degraded，让脚本提醒用户
+                    return new PushResult { Ok = true, Degraded = !string.IsNullOrEmpty(task.Referer) || !string.IsNullOrEmpty(task.Cookie) };
                 }
                 catch (Exception e2)
                 {
